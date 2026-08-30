@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador matemático de lotería de 100 números">
+  <title>Lotería 100 | Simulador matemático</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Lotería 100, inicio">
+        <span class="brand-mark" aria-hidden="true">01</span>
+        <span>Lotería <strong>100</strong></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> Simulación independiente</div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero-section" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Laboratorio de probabilidades</p>
+          <h1>Juega con los números.<br><em>Observa lo improbable.</em></h1>
+          <p class="hero-description">Una lotería de 100 números para poner a prueba tus estrategias, sin trucos ni predicciones.</p>
+        </div>
+        <div class="probability-badge" aria-label="Probabilidad teórica de acertar: 1 por ciento">
+          <span>Probabilidad teórica</span>
+          <strong>1%</strong>
+          <small>Cada número es igual de probable</small>
+        </div>
+      </section>
+
+      <section class="play-layout" aria-label="Panel de juego">
+        <form class="play-card" id="play-form">
+          <div class="section-label"><span class="label-number">01</span><span>Tu jugada</span></div>
+          <div class="form-fields">
+            <label class="field-group">
+              <span>Número elegido</span>
+              <div class="input-wrap number-input"><input id="chosen-number" type="number" min="1" max="100" step="1" placeholder="00" required aria-describedby="number-help"><span>/ 100</span></div>
+              <small id="number-help">Elige un número del 1 al 100</small>
+            </label>
+            <label class="field-group">
+              <span>Apuesta</span>
+              <div class="input-wrap money-input"><span>$</span><input id="bet-amount" type="number" min="1" step="1" placeholder="10" required><span>MXN</span></div>
+              <small>Premio fijo por acierto: $600</small>
+            </label>
+          </div>
+          <button class="primary-button" type="submit"><span>Jugar</span><span class="button-arrow" aria-hidden="true">&#8594;</span></button>
+          <p class="fairness-note"><span aria-hidden="true">&#10003;</span> Sorteo justo con aleatoriedad criptográfica</p>
+        </form>
+
+        <div class="draw-card" id="draw-card" aria-live="polite">
+          <div class="draw-card-head"><div class="section-label"><span class="label-number">02</span><span>Resultado del sorteo</span></div><span class="draw-status" id="draw-status">Esperando jugada</span></div>
+          <div class="draw-number-area" id="draw-number-area"><span class="draw-caption">Número ganador</span><strong id="winning-number">--</strong><span class="draw-caption">Listo para girar</span></div>
+          <div class="result-message" id="result-message">Tu siguiente resultado aparecerá aquí</div>
+          <div class="result-details" id="result-details" hidden>
+            <div><span>Elegiste</span><strong id="result-chosen">--</strong></div>
+            <div><span>Apostaste</span><strong id="result-bet">$0</strong></div>
+            <div><span>Premio</span><strong id="result-prize">$0</strong></div>
+            <div><span>Balance actual</span><strong id="result-balance">$0</strong></div>
+          </div>
+          <div class="celebration" id="celebration" aria-hidden="true"><span>&#10022;</span> ¡Acertaste! <span>&#10022;</span></div>
+        </div>
+      </section>
+
+      <section class="metrics-section" aria-labelledby="metrics-title">
+        <div class="section-heading"><div><p class="eyebrow">En esta simulación</p><h2 id="metrics-title">Marcador general</h2></div><button class="reset-button" id="reset-button" type="button"><span aria-hidden="true">&#8635;</span> Reiniciar simulación</button></div>
+        <div class="metrics-grid">
+          <article class="metric-card"><span class="metric-icon money-icon">$</span><span class="metric-label">Total apostado</span><strong id="total-bet">$0</strong></article>
+          <article class="metric-card"><span class="metric-icon target-icon">&#9678;</span><span class="metric-label">Intentos</span><strong id="total-attempts">0</strong></article>
+          <article class="metric-card win-metric"><span class="metric-icon win-icon">&#9733;</span><span class="metric-label">Aciertos</span><strong id="total-wins">0</strong></article>
+          <article class="metric-card loss-metric"><span class="metric-icon loss-icon">&#10005;</span><span class="metric-label">Pérdidas</span><strong id="total-losses">0</strong></article>
+          <article class="metric-card prize-metric"><span class="metric-icon prize-icon">&#8593;</span><span class="metric-label">Premios ganados</span><strong id="total-prizes">$0</strong></article>
+          <article class="metric-card balance-metric"><span class="metric-icon balance-icon">&#8722;&#47;&#43;</span><span class="metric-label">Balance neto</span><strong id="net-balance">$0</strong></article>
+        </div>
+      </section>
+
+      <section class="analysis-layout" aria-label="Análisis e historial">
+        <div class="history-panel">
+          <div class="section-heading compact-heading"><div><p class="eyebrow">Registro de jugadas</p><h2>Historial</h2></div><span class="history-count" id="history-count">0 jugadas</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Elegido</th><th>Ganador</th><th>Apuesta</th><th>Resultado</th><th>Premio</th><th>Balance</th></tr></thead>
+              <tbody id="history-body"><tr class="empty-row"><td colspan="7"><span class="empty-icon">&#8722;</span><span>Aún no hay jugadas</span><small>Tu actividad aparecerá aquí</small></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="stats-panel">
+          <div class="section-heading compact-heading"><div><p class="eyebrow">Lectura estadística</p><h2>Estadísticas</h2></div></div>
+          <dl class="stats-list">
+            <div><dt>Total de sorteos</dt><dd id="stat-draws">0</dd></div>
+            <div><dt>Total de aciertos</dt><dd id="stat-wins">0</dd></div>
+            <div><dt>Porcentaje real</dt><dd id="stat-percentage">0%</dd></div>
+            <div><dt>Total apostado</dt><dd id="stat-bet">$0</dd></div>
+            <div><dt>Total de premios</dt><dd id="stat-prizes">$0</dd></div>
+            <div class="emphasis-row"><dt>Balance neto</dt><dd id="stat-balance">$0</dd></div>
+            <div><dt>Mayor racha de pérdidas</dt><dd id="stat-loss-streak">0</dd></div>
+            <div><dt>Mayor racha de victorias</dt><dd id="stat-win-streak">0</dd></div>
+            <div><dt>Primer acierto</dt><dd id="stat-first-win">--</dd></div>
+            <div><dt>Promedio entre aciertos</dt><dd id="stat-average-gap">--</dd></div>
+          </dl>
+        </aside>
+      </section>
+    </main>
+
+    <footer><span>Lotería 100</span><span>Simulación matemática · Los resultados no predicen sorteos futuros</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
